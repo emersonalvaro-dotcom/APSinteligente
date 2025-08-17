@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentoria APS Inteligente</title>
+    <meta name="description" content="Mentoria APS Inteligente: Use IA para reduzir burocracia, combater burnout e otimizar o atendimento na Atenção Primária. Inscreva-se agora!">
+    <meta name="keywords" content="mentoria APS, inteligência artificial, atenção primária, médicos, burnout, prontuários">
+    <meta property="og:title" content="Mentoria APS Inteligente - Revolucione sua Prática Médica com IA">
+    <meta property="og:description" content="Descubra como a IA pode transformar sua rotina na Atenção Primária, com menos burocracia e mais tempo para cuidar.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?auto=format&fit=crop&q=80&w=1200&h=630">
+    <meta property="og:url" content="https://example.com/aps-inteligente">
+    <!-- Carregando o Tailwind CSS a partir de um CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carregando a fonte Inter do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Carregando a biblioteca Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out;
+        }
+        .accordion-content[aria-expanded="true"] {
+            padding: 1.25rem;
+        }
+        .bg-hero-pattern {
+            background-image: linear-gradient(to right top, #115e59, #137d74, #159d90, #17bdac, #14dec8);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- Cabeçalho e Navegação -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center" role="navigation">
+            <a href="#" class="text-2xl font-bold text-teal-700">Mentoria APS Inteligente</a>
+            <div class="hidden md:flex space-x-6 items-center">
+                <a href="#problema" class="text-gray-600 hover:text-teal-600 transition">O Problema</a>
+                <a href="#solucao" class="text-gray-600 hover:text-teal-600 transition">A Solução</a>
+                <a href="#publico" class="text-gray-600 hover:text-teal-600 transition">Para Quem</a>
+                <a href="#como" class="text-gray-600 hover:text-teal-600 transition">Como Funciona</a>
+                <a href="https://chat.whatsapp.com/DRAtXWZBjesCE0wX19IuaD" target="_blank" class="bg-rose-500 text-white px-5 py-2 rounded-full hover:bg-rose-600 transition-transform transform hover:scale-105">Inscreva-se</a>
+            </div>
+            <!-- Menu Hamburger -->
+            <div class="md:hidden">
+                <button id="menu-btn" class="text-gray-700 focus:outline-none" aria-label="Toggle menu" aria-expanded="false">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white py-4" role="menu">
+            <a href="#problema" class="block text-center py-2 text-gray-600 hover:bg-teal-50">O Problema</a>
+            <a href="#solucao" class="block text-center py-2 text-gray-600 hover:bg-teal-50">A Solução</a>
+            <a href="#publico" class="block text-center py-2 text-gray-600 hover:bg-teal-50">Para Quem</a>
+            <a href="#como" class="block text-center py-2 text-gray-600 hover:bg-teal-50">Como Funciona</a>
+            <a href="https://chat.whatsapp.com/DRAtXWZBjesCE0wX19IuaD" target="_blank" class="block text-center py-3 bg-rose-500 text-white mx-6 mt-2 rounded-full hover:bg-rose-600">Inscreva-se</a>
+        </div>
+    </header>
+    <main>
+        <!-- Seção Hero -->
+        <section id="hero" class="bg-hero-pattern text-white">
+            <div class="container mx-auto px-6 py-20 text-center">
+                <h1 class="text-2xl md:text-5xl font-extrabold leading-tight">Menos burocracia, mais tempo para cuidar</h1>
+                <p class="mt-4 text-base md:text-xl text-teal-100 max-w-3xl mx-auto">A revolução da IA na Atenção Primária: seu guia para otimizar o atendimento, combater o burnout e humanizar sua rotina médica.</p>
+                <div class="mt-10">
+                    <picture>
+                        <source srcset="https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?auto=format&fit=crop&q=80&w=800&h=450&fm=webp" type="image/webp">
+                        <img src="https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?auto=format&fit=crop&q=80&w=800&h=450" alt="Médico utilizando inteligência artificial para otimizar o atendimento" class="mx-auto rounded-lg shadow-2xl max-w-full h-auto" loading="lazy">
+                    </picture>
+                </div>
+                <a href="https://chat.whatsapp.com/DRAtXWZBjesCE0wX19IuaD" target="_blank" class="mt-12 inline-block bg-rose-500 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-rose-600 transition-transform transform hover:scale-105 shadow-lg">Quero me Inscrever Agora!</a>
+            </div>
+        </section>
+        <!-- Seção Problema -->
+        <section id="problema" class="py-20">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl font-bold text-teal-700">Você se sente sobrecarregado pela rotina da UBS?</h2>
+                <div class="mt-8 max-w-2xl mx-auto bg-white p-8 rounded-xl shadow-lg flex items-start space-x-4">
+                    <svg class="w-8 h-8 text-rose-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    <p class="text-lg text-gray-600">A rotina na Atenção Primária é desafiadora: excesso de burocracia, prontuários demorados e pressão por resultados. Isso leva ao <b class="text-rose-500">burnout</b>, reduz o tempo com os pacientes e compromete a qualidade do atendimento. A Mentoria APS Inteligente resolve esses problemas com o uso estratégico da IA.</p>
+                </div>
+            </div>
+        </section>
+        <!-- Seção Solução -->
+        <section id="solucao" class="bg-teal-50 py-20">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-teal-700 text-center">Sua jornada para uma prática médica mais inteligente</h2>
+                <div class="mt-10 max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                        <svg class="w-6 h-6 text-teal-500 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        <h3 class="font-bold text-lg text-teal-800">Prontuários Rápidos e Precisos</h3>
+                        <p class="mt-2 text-gray-600">Gere documentação clínica de alta qualidade em uma fração do tempo.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                        <svg class="w-6 h-6 text-teal-500 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        <h3 class="font-bold text-lg text-teal-800">Apoio a Diagnósticos com IA</h3>
+                        <p class="mt-2 text-gray-600">Tenha um "segundo parecer" inteligente baseado em evidências.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                        <svg class="w-6 h-6 text-teal-500 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"></path></svg>
+                        <h3 class="font-bold text-lg text-teal-800">Análise de Exames Otimizada</h3>
+                        <p class="mt-2 text-gray-600">Interprete laudos e exames com mais agilidade e segurança.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                        <svg class="w-6 h-6 text-teal-500 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                        <h3 class="font-bold text-lg text-teal-800">Documentação Simplificada</h3>
+                        <p class="mt-2 text-gray-600">Crie laudos para o INSS e outros documentos sem dor de cabeça.</p>
+                    </div>
+                </div>
+                <!-- Gráfico -->
+                <div class="mt-20 max-w-3xl mx-auto text-center">
+                    <h3 class="text-2xl font-bold text-teal-700">Otimização de Tempo Comprovada</h3>
+                    <p class="mt-2 text-gray-600">Veja a diferença que a IA pode fazer na sua carga de trabalho administrativa.</p>
+                    <div class="mt-8 bg-white p-6 rounded-xl shadow-lg">
+                        <canvas id="timeSavedChart" aria-label="Gráfico de redução de tempo com IA"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Seção Para Quem -->
+        <section id="publico" class="py-20 bg-white">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl font-bold text-teal-700">A Mentoria foi feita para você, se...</h2>
+                <div class="mt-10 max-w-3xl mx-auto">
+                    <ul class="text-left text-gray-600 space-y-4">
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-teal-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Você é <b>médico de família</b> na Atenção Primária e quer otimizar sua rotina.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-teal-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Você busca ferramentas para agilizar <b>anamneses e diagnósticos</b>.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-teal-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Você deseja implementar soluções baseadas em IA para melhorar a <b>eficiência</b>.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-teal-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Você quer criar <b>planos terapêuticos</b> mais rápidos e baseados em evidências.</span>
+                        </li>
+                    </ul>
+                    <a href="https://chat.whatsapp.com/DRAtXWZBjesCE0wX19IuaD" target="_blank" class="mt-8 inline-block bg-rose-500 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-rose-600 transition-transform transform hover:scale-105 shadow-lg">Quero Transformar Minha Prática!</a>
+                </div>
+            </div>
+        </section>
+        <!-- Seção Como Funciona -->
+        <section id="como" class="py-20">
+            <div class="container mx-auto px-6 max-w-3xl">
+                <h2 class="text-3xl font-bold text-teal-700 text-center">Resumo do Curso de IA na Prática Médica (APS)</h2>
+                <p class="text-center mt-4 text-gray-600">Formato: Mentoria individual, online, com sessões de 60 minutos.</p>
+                <div class="mt-10 space-y-4">
+                    <div class="accordion-item bg-white rounded-lg shadow-sm">
+                        <button class="accordion-header w-full text-left p-5 font-semibold text-lg flex justify-between items-center" aria-expanded="false" aria-controls="accordion-1">
+                            Semana 1: 🤖 Fundamentos da IA
+                            <span class="transform transition-transform duration-300 text-teal-500">+</span>
+                        </button>
+                        <div id="accordion-1" class="accordion-content text-gray-600" role="region" aria-expanded="false">
+                            <ul class="list-disc list-inside mt-2 space-y-2">
+                                <li>Introdução à IA e suas aplicações na medicina.</li>
+                                <li>Exploração de ferramentas como Grok, ChatGPT, Google Gemini.</li>
+                                <li>Criação de agentes e mapeamento de rotinas para otimização.</li>
+                                <li><b>Exercício:</b> Identificar oportunidades de uso de IA.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="accordion-item bg-white rounded-lg shadow-sm">
+                        <button class="accordion-header w-full text-left p-5 font-semibold text-lg flex justify-between items-center" aria-expanded="false" aria-controls="accordion-2">
+                            Semana 2: 🩺 IA no Atendimento Clínico
+                            <span class="transform transition-transform duration-300 text-teal-500">+</span>
+                        </button>
+                        <div id="accordion-2" class="accordion-content text-gray-600" role="region" aria-expanded="false">
+                             <ul class="list-disc list-inside mt-2 space-y-2">
+                                <li>Otimização de prontuários para consultas agendadas e demanda espontânea.</li>
+                                <li>Uso de IA no acompanhamento de Pré-Natal e Puericultura.</li>
+                                <li><b>Exercício:</b> Análise de caso clínico com IA.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="accordion-item bg-white rounded-lg shadow-sm">
+                        <button class="accordion-header w-full text-left p-5 font-semibold text-lg flex justify-between items-center" aria-expanded="false" aria-controls="accordion-3">
+                            Semana 3:🔬 IA em Exames e Diagnósticos
+                            <span class="transform transition-transform duration-300 text-teal-500">+</span>
+                        </button>
+                        <div id="accordion-3" class="accordion-content text-gray-600" role="region" aria-expanded="false">
+                             <ul class="list-disc list-inside mt-2 space-y-2">
+                                <li>Suporte de IA na avaliação de exames laboratoriais e de imagem (eletrocardiogramas, radiografias).</li>
+                                <li><b>Exercício:</b> Interpretação de exames com IA.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="accordion-item bg-white rounded-lg shadow-sm">
+                        <button class="accordion-header w-full text-left p-5 font-semibold text-lg flex justify-between items-center" aria-expanded="false" aria-controls="accordion-4">
+                            Semana 4: ✍️ IA na Documentação
+                            <span class="transform transition-transform duration-300 text-teal-500">+</span>
+                        </button>
+                        <div id="accordion-4" class="accordion-content text-gray-600" role="region" aria-expanded="false">
+                             <ul class="list-disc list-inside mt-2 space-y-2">
+                                <li>Agilização de prescrições, solicitações de exames e relatórios (risco cirúrgico, INSS, acompanhamentos).</li>
+                                <li><b>Bônus:</b> Relatório de aptidão física, Comportamento e Rendimento escolar.</li>
+                                <li class="list-none mt-2"><i>Todas as semanas incluem sessões de dúvidas.</i></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Seção de Vídeo -->
+        <section id="video-presentation" class="py-20 bg-white">
+            <div class="container mx-auto px-6 max-w-4xl text-center">
+                <h2 class="text-3xl font-bold text-teal-700">Veja a Mentoria em Ação</h2>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">Assista a uma breve apresentação e descubra como a Mentoria APS Inteligente pode transformar sua rotina médica em apenas 4 semanas.</p>
+                <div class="mt-10 aspect-w-16 aspect-h-9 bg-gray-200 rounded-xl shadow-lg overflow-hidden">
+                    <iframe src="https://www.youtube.com/embed/OlO4rIpNDxc" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="w-full h-full" loading="lazy"></iframe>
+                </div>
+            </div>
+        </section>
+        <!-- Seção de Humanização -->
+        <section id="gemini-humanize" class="py-20 bg-teal-50">
+            <div class="container mx-auto px-6 max-w-3xl text-center">
+                <h2 class="text-3xl font-bold text-teal-700">Humanize a Comunicação com o Paciente ✨</h2>
+                <p class="mt-4 text-gray-600">Insira uma explicação médica técnica e a nossa IA irá traduzi-la para uma linguagem simples e empática, que qualquer paciente pode entender.</p>
+                <div class="mt-8 bg-white p-6 rounded-xl shadow-lg text-left">
+                    <label for="technical-text" class="block font-semibold text-gray-700 mb-2">Texto Médico Técnico:</label>
+                    <textarea id="technical-text" rows="8" maxlength="5000" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition" placeholder="Ex: O paciente foi diagnosticado com cardiomiopatia isquêmica com fração de ejeção reduzida (FEVE 35%), secundária à doença arterial coronariana multiarterial..."></textarea>
+                    <p id="char-count" class="text-sm text-gray-500 mt-1">0/5000 caracteres</p>
+                    <button id="humanize-btn" class="mt-4 w-full bg-teal-600 text-white px-8 py-3 rounded-full text-lg font-semibold hover:bg-teal-700 transition-transform transform hover:scale-105 shadow-lg flex items-center justify-center disabled:bg-gray-400 disabled:cursor-not-allowed">
+                        <span id="humanize-btn-text">✨ Simplificar Explicação</span>
+                        <svg id="humanize-loader" class="animate-spin h-5 w-5 text-white hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                    </button>
+                    <div id="humanize-result" class="mt-6 p-4 bg-rose-50 border-l-4 border-rose-500 rounded-r-lg hidden">
+                        <h4 class="font-bold text-rose-800">Explicação para o Paciente:</h4>
+                        <p id="humanize-text" class="mt-2 text-gray-700 whitespace-pre-wrap"></p>
+                        <button id="copy-btn" class="mt-4 bg-teal-600 text-white px-4 py-2 rounded-full hover:bg-teal-700 transition hidden">Copiar Explicação</button>
+                    </div>
+                    <div id="humanize-error" class="mt-6 p-4 bg-red-50 border-l-4 border-red-500 text-red-700 rounded-r-lg hidden"></div>
+                </div>
+            </div>
+        </section>
+        <!-- Seção CTA Final -->
+        <section id="cta" class="bg-teal-700">
+            <div class="container mx-auto px-6 py-20 text-center text-white">
+                <h2 class="text-3xl font-bold">A transformação na sua prática médica começa agora.</h2>
+                <a href="https://chat.whatsapp.com/DRAtXWZBjesCE0wX19IuaD" target="_blank" class="mt-8 inline-block bg-rose-500 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-rose-600 transition-transform transform hover:scale-105 shadow-lg">Garantir minha Vaga</a>
+            </div>
+        </section>
+    </main>
+    <!-- Rodapé -->
+    <footer class="bg-gray-800 text-white py-6">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 Mentoria APS Inteligente. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+    <script>
+        // Menu Hamburger
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = menuBtn.querySelector('svg');
+        menuBtn.addEventListener('click', () => {
+            const isOpen = !mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden');
+            menuBtn.setAttribute('aria-expanded', !isOpen);
+            menuIcon.innerHTML = isOpen
+                ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/>'
+                : '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>';
+        });
+
+        // Accordion
+        const accordionItems = document.querySelectorAll('.accordion-item');
+        accordionItems.forEach(item => {
+            const header = item.querySelector('.accordion-header');
+            const content = item.querySelector('.accordion-content');
+            header.addEventListener('click', () => {
+                const isOpen = content.getAttribute('aria-expanded') === 'true';
+                accordionItems.forEach(otherItem => {
+                    const otherContent = otherItem.querySelector('.accordion-content');
+                    const otherHeader = otherItem.querySelector('.accordion-header');
+                    const otherIcon = otherItem.querySelector('span');
+                    if (otherItem !== item) {
+                        otherContent.style.maxHeight = null;
+                        otherContent.setAttribute('aria-expanded', 'false');
+                        otherHeader.setAttribute('aria-expanded', 'false');
+                        otherIcon.textContent = '+';
+                        otherIcon.classList.remove('rotate-45');
+                    }
+                });
+                content.setAttribute('aria-expanded', !isOpen);
+                header.setAttribute('aria-expanded', !isOpen);
+                const icon = header.querySelector('span');
+                if (isOpen) {
+                    content.style.maxHeight = null;
+                    icon.textContent = '+';
+                    icon.classList.remove('rotate-45');
+                } else {
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                    icon.textContent = '−';
+                    icon.classList.add('rotate-45');
+                }
+            });
+            header.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    header.click();
+                }
+            });
+        });
+
+        // Chart.js
+        const ctx = document.getElementById('timeSavedChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Antes da Mentoria', 'Após a Mentoria'],
+                datasets: [{
+                    label: 'Horas gastas com documentação por semana',
+                    data: [10, 2],
+                    backgroundColor: ['rgba(251, 113, 133, 0.2)', 'rgba(20, 184, 166, 0.2)'],
+                    borderColor: ['rgba(251, 113, 133, 1)', 'rgba(20, 184, 166, 1)'],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                scales: {
+                    y: { beginAtZero: true, title: { display: true, text: 'Horas por Semana' } }
+                },
+                plugins: {
+                    legend: { display: false },
+                    title: { display: true, text: 'Redução de Tempo com IA', font: { size: 16 } }
+                }
+            }
+        });
+
+        // Humanization Feature
+        const humanizeBtn = document.getElementById('humanize-btn');
+        const humanizeBtnText = document.getElementById('humanize-btn-text');
+        const humanizeLoader = document.getElementById('humanize-loader');
+        const technicalTextInput = document.getElementById('technical-text');
+        const humanizeResultDiv = document.getElementById('humanize-result');
+        const humanizeTextP = document.getElementById('humanize-text');
+        const humanizeErrorDiv = document.getElementById('humanize-error');
+        const charCount = document.getElementById('char-count');
+        const copyBtn = document.getElementById('copy-btn');
+
+        technicalTextInput.addEventListener('input', () => {
+            const currentLength = technicalTextInput.value.length;
+            charCount.textContent = `${currentLength}/5000 caracteres`;
+            if (currentLength > 5000) {
+                showError(humanizeErrorDiv, 'O texto excede o limite de 5000 caracteres.');
+            } else {
+                hideError(humanizeErrorDiv);
+            }
+        });
+
+        humanizeBtn.addEventListener('click', async () => {
+            const technicalText = technicalTextInput.value.trim();
+            if (!technicalText) {
+                showError(humanizeErrorDiv, 'Por favor, insira o texto médico técnico.');
+                return;
+            }
+            showLoading(humanizeBtn, humanizeBtnText, humanizeLoader, true);
+            hideError(humanizeErrorDiv);
+            humanizeResultDiv.classList.add('hidden');
+            copyBtn.classList.add('hidden');
+
+            const prompt = `Traduza a seguinte informação médica para uma linguagem simples, clara e empática que um paciente sem conhecimentos médicos possa entender facilmente. Evite jargão técnico. Estruture a resposta em parágrafos curtos. Texto original:\n\n"${technicalText}"`;
+            
+            try {
+                 const text = await callGeminiWithExponentialBackoff(prompt);
+                humanizeTextP.textContent = text;
+                humanizeResultDiv.classList.remove('hidden');
+                copyBtn.classList.remove('hidden');
+            } catch (error) {
+                console.error('Error in humanization:', error);
+                showError(humanizeErrorDiv, 'Não foi possível simplificar a explicação. Verifique sua conexão ou tente novamente.');
+            } finally {
+                showLoading(humanizeBtn, humanizeBtnText, humanizeLoader, false);
+            }
+        });
+
+        copyBtn.addEventListener('click', () => {
+            const textArea = document.createElement('textarea');
+            textArea.value = humanizeTextP.textContent;
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                copyBtn.textContent = 'Copiado!';
+            } catch (err) {
+                console.error('Fallback: Oops, unable to copy', err);
+                copyBtn.textContent = 'Erro ao copiar';
+            }
+            document.body.removeChild(textArea);
+            setTimeout(() => (copyBtn.textContent = 'Copiar Explicação'), 2000);
+        });
+        
+        async function callGeminiWithExponentialBackoff(prompt, maxRetries = 3) {
+            let chatHistory = [{ role: "user", parts: [{ text: prompt }] }];
+            const payload = { contents: chatHistory };
+            const apiKey = ""; 
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+            let delay = 1000;
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) {
+                        if (response.status >= 500) { throw new Error(`API request failed with status ${response.status}`); }
+                        const errorResult = await response.json();
+                        throw new Error(errorResult.error?.message || 'An unknown error occurred');
+                    }
+                    const result = await response.json();
+                    if (result.candidates?.[0]?.content?.parts?.[0]?.text) {
+                        return result.candidates[0].content.parts[0].text;
+                    } else {
+                        throw new Error('Resposta da API inválida ou vazia.');
+                    }
+                } catch (error) {
+                    if (i === maxRetries - 1) throw error;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        function showLoading(btn, btnText, loader, isLoading) {
+            btn.disabled = isLoading;
+            btnText.classList.toggle('hidden', isLoading);
+            loader.classList.toggle('hidden', !isLoading);
+        }
+
+        function showError(errorDiv, message) {
+            errorDiv.textContent = message;
+            errorDiv.classList.remove('hidden');
+        }
+
+        function hideError(errorDiv) {
+            errorDiv.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
